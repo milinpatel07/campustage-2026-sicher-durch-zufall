@@ -25,14 +25,15 @@ sowie weiterführendes Kursmaterial. Die Notebooks lassen sich eigenständig ode
 
 Mit einem trainierten KI-Modell zur Objekterkennung (YOLOv8n) wird untersucht, wann eine Person erkannt wird und wann nicht.
 
-| Teil | Inhalt |
+| Schritt | Was die Teilnehmenden tun |
 |---|---|
-| 1 · Bild und Referenz | Bild wählen (Beispielbild oder eigenes Foto), Personen selbst zählen |
-| 2 · Objekterkennung | Erkennungen, Konfidenzwerte und verworfene Kandidaten |
-| 3 · Schwellenwert | Den eigenen Arbeitspunkt festlegen und begründen, Zielkonflikt zwischen übersehenen Personen und Fehlalarmen |
-| 4 · Schlechte Sicht | Nebel, Regen und Dunkelheit als auslösende Bedingungen; Schwellenwert senken oder Einsatzbereich begrenzen |
-| 5 · Zufall oder Absicht | Zufälliges und gezielt berechnetes Muster gleicher Größe im Vergleich |
-| Abschluss | Ergebnisse, Fachbegriffe, weiterführendes Material |
+| 0 · KI-Modell laden | Das KI-Modell starten |
+| 1 · Foto | Beispielbild oder eigenes Foto wählen, die Personen selbst zählen |
+| 2 · Erkennung | Erkennungen und Konfidenzwerte ablesen; die Regel „zählt, wenn Konfidenzwert ≥ Schwellenwert“ |
+| 3 · Schwellenwert | Mit einem Regler übersehene Personen und Fehlalarme im Bild suchen, einen Wert festlegen und begründen |
+| 4 · Schlechte Sicht | Nebel, Regen oder Dunkelheit simulieren; das Bild wird sofort neu berechnet |
+| 5 · Muster | Zufälliges und gezielt berechnetes Muster gleicher Größe vergleichen |
+| Abschluss | Eigene Ergebnisse, Fachbegriffe, weiterführendes Material |
 
 - **Vorkenntnisse:** nicht erforderlich; der Programmcode ist eingeklappt und muss nicht gelesen werden
 - **Bedienung:** im Browser über Google Colab, ohne Installation; im Menü *Laufzeit → Alle ausführen*, danach Schaltflächen und Regler

@@ -15,18 +15,22 @@ Nach der Arbeit mit den Notebooks können die Teilnehmenden
 
 ## Aufbau des Notebooks Objekterkennung
 
-| Teil | Aufgabe der Teilnehmenden |
-|---|---|
-| Vorbereitung | *Laufzeit → Alle ausführen*, warten, bis „Bereit“ erscheint |
-| 1 · Bild und Referenz | Bild wählen, Personen zählen. Die eigene Zählung ist die Referenz. |
-| 2 · Objekterkennung | Erkennungen und Konfidenzwerte ablesen, verworfene Kandidaten anzeigen |
-| 3 · Schwellenwert | Den Arbeitspunkt festlegen, in einem Satz begründen und den Zielkonflikt abwägen |
-| 4 · Schlechte Sicht | Einschätzen, welche Sichtbedingung am stärksten wirkt, simulieren, auf eine übersehene Person reagieren |
-| 5 · Zufall oder Absicht | Zufälliges und gezielt berechnetes Muster gleicher Größe vergleichen |
-| Abschluss | Die Frage aus Teil 2 erneut beantworten, eigene Ergebnisse, Fachbegriffe |
+Jeder Schritt hat eine Aufgabe. Die Zellen lassen sich einzeln von oben nach unten ausführen, etwa beim Vorführen,
+oder alle zusammen über *Laufzeit → Alle ausführen*. Spätere Schritte aktualisieren sich, wenn Foto, Zählung oder
+Schwellenwert geändert werden.
 
-Die Frage „Wer legt fest, ab welchem Wert ein Objekt als erkannt gilt?“ wird in Teil 2 und im Abschluss gestellt.
-Das Notebook zeigt beide Antworten nebeneinander.
+| Schritt | Aufgabe der Teilnehmenden |
+|---|---|
+| 0 · KI-Modell laden | Die Zelle ausführen, warten, bis „Bereit“ erscheint |
+| 1 · Foto | Foto wählen, Personen zählen. Die eigene Zählung ist die Referenz. |
+| 2 · Erkennung | Erkennungen und Konfidenzwerte ablesen; verworfene Kandidaten knapp unter dem Schwellenwert sind grau gestrichelt |
+| 3 · Schwellenwert | Mit dem Regler übersehene Personen und Fehlalarme im Bild suchen, einen Wert festlegen und in einem Satz begründen |
+| 4 · Schlechte Sicht | Bedingung und Stärke wählen; das Bild wird sofort neu berechnet |
+| 5 · Muster | Person und Mustergröße wählen, zufälliges und berechnetes Muster vergleichen |
+| Abschluss | Eigene Ergebnisse anzeigen, Fachbegriffe |
+
+Für den Konfidenzwert gibt es keine lesbare Formel; er ergibt sich aus Millionen gelernter Parameter.
+Lesbar ist nur die Regel, die Menschen festlegen: Eine Erkennung zählt, wenn Konfidenzwert ≥ Schwellenwert.
 
 ## Was mit dem Beispielbild zu erwarten ist
 
@@ -37,6 +41,7 @@ Das Notebook zeigt beide Antworten nebeneinander.
 - Mit einem niedrigeren Schwellenwert werden alle Personen erkannt, mit einem sehr niedrigen entstehen Fehlalarme.
 - Welche Sichtbedingung am stärksten wirkt, hängt von Bild und Schwellenwert ab. Die Texte im Notebook passen sich dem Ergebnis an.
 - Das zufällige Muster senkt den Konfidenzwert nur wenig. Das gezielt berechnete Muster gleicher Größe senkt ihn meist unter den Schwellenwert.
+  Bei kleinen Mustern gelingt das nicht in jedem Lauf; die Voreinstellung ist deshalb etwas größer gewählt.
 - Das berechnete Muster entsteht schrittweise aus einem zufälligen Anfangsmuster. Die Werte unterscheiden sich deshalb von Lauf zu Lauf,
   ebenso zwischen Paketversionen und Laufzeitumgebungen. Für Folien oder Unterlagen die Werte aus einem eigenen Lauf verwenden
   und als Beispiel kennzeichnen.
@@ -46,7 +51,7 @@ Das Notebook zeigt beide Antworten nebeneinander.
 - **Eigenständig**, etwa in einer Übung oder zum Selbststudium.
 - **Als Station in einem Workshop**, zum Beispiel neben einer praktischen Station mit einem Fahrzeug, das nach einer festen Regel bremst.
   Der Vergleich zeigt den Unterschied zwischen einer festen Regel, die sich lesen und prüfen lässt, und einem KI-Modell,
-  dessen Verhalten sich aus Trainingsdaten ergibt. Ein Foto aus der Fahrzeugkamera kann in Teil 1 hochgeladen werden.
+  dessen Verhalten sich aus Trainingsdaten ergibt. Ein Foto aus der Fahrzeugkamera kann in Schritt 1 hochgeladen werden.
 - **Zur Vertiefung oder Nachbereitung:** das Notebook *Wie viel Testen reicht?*
 
 Ein Google-Konto pro Zweiergruppe genügt.
@@ -63,7 +68,7 @@ Ein Google-Konto pro Zweiergruppe genügt.
 
 ## Bewusste Vereinfachungen
 
-- Übersehene Personen und Fehlalarme werden in Teil 3 nur über die **Anzahl** mit der eigenen Zählung verglichen, nicht für jede einzelne Person.
+- Schritt 3 vergleicht nur die **Anzahl** gemeldeter Personen mit der eigenen Zählung und fordert dazu auf, im Bild nachzusehen. Welcher Kasten ein Fehlalarm ist, entscheiden die Teilnehmenden selbst.
 - Nebel, Regen und Dunkelheit sind **vereinfacht simuliert**. Echte Bedingungen, etwa Blendung durch Scheinwerfer, sind anspruchsvoller.
 - Der **Konfidenzwert** ist ohne Kalibrierung keine Wahrscheinlichkeit. Vertiefung: `06_AI_Safety/notebooks/04_calibration_reliability.ipynb`.
 - Der **gezielte Angriff** ist digital und setzt die genaue Kenntnis des inneren Aufbaus des KI-Modells voraus.
@@ -79,7 +84,7 @@ Ein Google-Konto pro Zweiergruppe genügt.
 | Schaltflächen reagieren nicht | Prüfen, ob unter *Vorbereitung* „Bereit“ steht; sonst *Laufzeit → Alle ausführen* |
 | Meldung „Es ist ein Fehler aufgetreten“ | Die betreffende Zelle mit ▶ erneut ausführen |
 | Eigenes Foto lässt sich nicht hochladen | Mit dem Beispielbild weiterarbeiten |
-| Teil 5 zeigt keine Person | Im Bild wird keine Person erkannt; anderes Foto wählen |
+| Schritt 5 zeigt keine Person | Auf dem Foto wird keine Person erkannt; in Schritt 1 ein anderes Foto wählen |
 | Kein Google-Konto vorhanden | Zu zweit an einem Gerät arbeiten |
 
 ---
