@@ -1,4 +1,4 @@
-# Campustage 2026: Automatisiertes Fahren! Sicher durch Zufall?
+# Sicher durch Zufall? Safety und Cybersecurity KI-basierter Umfeldwahrnehmung im automatisierten Fahren
 # Requirements for the course notebooks (modules 01-07)
 # The workshop notebooks (00_*) only need: ultralytics==8.4.216 (installed automatically in Colab)
 # Python 3.8+ Required
