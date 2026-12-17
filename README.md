@@ -1,63 +1,74 @@
-# Automatisiertes Fahren! Sicher durch Zufall?
+# Sicher durch Zufall?
 
-Workshop- und Lehrmaterial zur Wahrnehmung automatisierter Fahrzeuge<br>
+**Safety und Cybersecurity KI-basierter Umfeldwahrnehmung im automatisierten Fahren**<br>
 Hochschule Kempten, Institut für Fahrerassistenz und vernetzte Mobilität (IFM) · Milin Patel
 
 ---
 
-<img src="assets/schwellenwert.gif" width="300" align="right" alt="Dasselbe Bild bei verschiedenen Schwellenwerten: von 0 bis 5 erkannten Personen">
+<img src="assets/schwellenwert.gif" width="300" align="right" alt="Dasselbe Bild bei verschiedenen Schwellenwerten: Je niedriger der Schwellenwert, desto mehr Personen werden erkannt; bei sehr niedrigem Schwellenwert entstehen Fehlalarme.">
 
-Automatisierte Fahrzeuge erkennen Personen mit Kameras und KI-Modellen. Ein solches Modell liefert keine Gewissheit,
-sondern für jede mögliche Person eine Zahl, die **Konfidenz**. Ab welchem Wert eine Erkennung zählt, der **Schwellenwert**,
-legt ein Mensch fest.
+Automatisierte Fahrzeuge erfassen ihre Umgebung mit Sensoren und KI-Modellen. Ein KI-Modell liefert dabei keine Gewissheit,
+sondern für jedes erkannte Objekt einen **Konfidenzwert**. Ab welchem Wert ein Objekt als erkannt gilt, der **Schwellenwert**,
+legen Menschen fest.
 
-Die Animation zeigt dasselbe Bild mit demselben Modell. Nur der Schwellenwert ändert sich:
-Bei 0,90 wird keine Person erkannt, bei 0,20 alle vier, bei 0,05 entstehen Fehlalarme.
+Die Animation zeigt dasselbe Bild mit demselben KI-Modell. Nur der Schwellenwert ändert sich:
+Ist er zu hoch, werden Personen übersehen. Ist er zu niedrig, entstehen Fehlalarme.
 
-Dieses Repository enthält das Notebook des Workshops *Automatisiertes Fahren! Sicher durch Zufall?* (Campustage 2026),
-ein Vertiefungs-Notebook und weiterführendes Kursmaterial.
+Dieses Repository enthält Notebooks, mit denen sich eine Objekterkennung unter simulierten Störungen und Angriffen prüfen lässt,
+sowie weiterführendes Kursmaterial. Die Notebooks lassen sich eigenständig oder als Station in einem Workshop einsetzen.
 
 <br clear="right">
 
-## Workshop-Notebook: Der KI-Blick
+## Notebook: Objekterkennung
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/milinpatel07/campustage-2026-sicher-durch-zufall/blob/main/01_Perception_Systems/notebooks/00_workshop_der_ki_blick.ipynb)
 
-Mit einem echten Objekterkennungsmodell (YOLOv8n) wird untersucht, wann eine Person erkannt wird und wann nicht.
+Mit einem trainierten KI-Modell zur Objekterkennung (YOLOv8n) wird untersucht, wann eine Person erkannt wird und wann nicht.
 
 | Teil | Inhalt |
 |---|---|
 | 1 · Bild und Referenz | Bild wählen (Beispielbild oder eigenes Foto), Personen selbst zählen |
-| 2 · Objekterkennung | Erkennungen, Konfidenz und verworfene Kandidaten |
-| 3 · Schwellenwert | Den eigenen Arbeitspunkt festlegen, Zielkonflikt zwischen übersehenen Personen und Fehlalarmen |
+| 2 · Objekterkennung | Erkennungen, Konfidenzwerte und verworfene Kandidaten |
+| 3 · Schwellenwert | Den eigenen Arbeitspunkt festlegen und begründen, Zielkonflikt zwischen übersehenen Personen und Fehlalarmen |
 | 4 · Schlechte Sicht | Nebel, Regen und Dunkelheit als auslösende Bedingungen; Schwellenwert senken oder Einsatzbereich begrenzen |
-| 5 · Zufall oder Absicht | Verdeckung durch ein Zufallsmuster im Vergleich zu einem gezielten Angriff |
-| Abschluss | Ergebnis, Fachbegriffe, weiterführendes Material |
+| 5 · Zufall oder Absicht | Zufälliges und gezielt berechnetes Muster gleicher Größe im Vergleich |
+| Abschluss | Ergebnisse, Fachbegriffe, weiterführendes Material |
 
-- **Dauer:** etwa 20 bis 25 Minuten, keine Vorkenntnisse nötig
+- **Vorkenntnisse:** nicht erforderlich; der Programmcode ist eingeklappt und muss nicht gelesen werden
 - **Bedienung:** im Browser über Google Colab, ohne Installation; im Menü *Laufzeit → Alle ausführen*, danach Schaltflächen und Regler
 - **Voraussetzung:** ein Google-Konto
 
-## Vertiefung: Sicher durch Zufall? Wie viel Testen reicht?
+## Vertiefung: Wie viel Testen reicht?
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/milinpatel07/campustage-2026-sicher-durch-zufall/blob/main/01_Perception_Systems/notebooks/00_vertiefung_wie_viel_testen_reicht.ipynb)
 
-Was sagen zufällige Tests über die Sicherheit eines Systems aus? Das Notebook prüft das Modell in vielen zufälligen
-Sichtbedingungen, erläutert mit der Dreierregel, warum null Fehler keine Sicherheit belegen, und sucht Grenzfälle systematisch.
-Etwa 10 Minuten.
+Was sagen fehlerfreie Tests über die Sicherheit eines Systems aus? Das Notebook prüft das KI-Modell in vielen zufälligen
+Sichtbedingungen, erläutert mit der Dreierregel, warum fehlerfreie Tests allein keinen Sicherheitsnachweis darstellen,
+und sucht Grenzfälle systematisch.
 
 ## Zufall oder Absicht
 
-<img src="assets/zufall_vs_absicht.jpg" width="540" alt="Links: Zufallsmuster, Konfidenz 0,76. Rechts: berechnetes Muster gleicher Größe, Konfidenz 0,12.">
+<img src="assets/zufall_vs_absicht.jpg" width="540" alt="Links: zufälliges Muster, die Person wird weiterhin erkannt. Rechts: gezielt berechnetes Muster gleicher Größe, die Person wird übersehen.">
 
-Ein Zufallsmuster verdeckt einen Teil der Person, die Konfidenz sinkt leicht (0,76).
-Ein gezielt berechnetes Muster gleicher Größe senkt sie unter den Schwellenwert (0,12): Die Person wird nicht mehr erkannt.
-Zufällige Störungen und gezielte Angriffe sind unterschiedliche Probleme und werden unterschiedlich abgesichert.
+Ein zufälliges Muster verdeckt einen Teil der Person, der Konfidenzwert sinkt nur wenig.
+Ein gezielt berechnetes Muster gleicher Größe senkt ihn unter den Schwellenwert: Die Person wird übersehen,
+obwohl sie für Menschen deutlich sichtbar bleibt.
+
+Dasselbe Fehlverhalten, eine übersehene Person, kann verschiedene Ursachen haben. Am Verhalten allein ist die Ursache nicht zu erkennen.
+
+| Ursache | Beispiel | Norm |
+|---|---|---|
+| Ausfall | Die Kamera liefert kein Bild. | ISO 26262 |
+| Funktionale Unzulänglichkeit | Nebel; kein Bauteil ist defekt. | ISO 21448 (SOTIF) |
+| Fehler des KI-Modells | Eine gut sichtbare Person wird nicht erkannt. | ISO/PAS 8800 |
+| Angriff | Ein gezielt berechnetes Muster | ISO/SAE 21434 |
+
+Die Zuordnung ist vereinfacht: Ein Fehler des KI-Modells kann auch nach ISO 21448 behandelt werden.
 
 ## Kursmaterial
 
-Die folgenden 34 Notebooks stammen aus einem Kurs zu Sicherheit und Security des automatisierten Fahrens.
-Sie sind englischsprachig, setzen Programmierkenntnisse voraus und entsprechen dem Niveau eines Bachelor- oder Masterstudiums.
+Die folgenden Notebooks stammen aus einem Kurs zu Safety und Cybersecurity des automatisierten Fahrens.
+Sie sind englischsprachig und setzen Programmierkenntnisse voraus.
 
 
 **01 · Perception Systems**
@@ -131,15 +142,15 @@ Sie sind englischsprachig, setzen Programmierkenntnisse voraus und entsprechen d
 
 Vorlagen für Analysen nach ISO 26262 (HARA), ISO 21448 (SOTIF) und ISO/SAE 21434 (TARA) liegen im Ordner `templates/`.
 
-## Für Lehrkräfte
+## Für Lehrende
 
-Lernziel, Ablauf, Hinweise zu Vereinfachungen und Fragen für die Nachbesprechung:
-**[fuer_lehrkraefte/README.md](fuer_lehrkraefte/README.md)**
+Lernziele, Aufbau, Einsatzmöglichkeiten, Fragen für die Nachbesprechung und bewusste Vereinfachungen:
+**[fuer_lehrende/README.md](fuer_lehrende/README.md)**
 
 ## Technik
 
-Die Notebooks laufen in Google Colab. Das Workshop- und das Vertiefungs-Notebook benötigen nur die Pakete
-`ultralytics==8.4.216` und `matplotlib`, die automatisch installiert werden, und laufen ohne GPU.
+Die Notebooks laufen in Google Colab und benötigen keine GPU. Die beiden Notebooks zur Objekterkennung installieren
+die benötigten Pakete automatisch, in einer festgelegten Version von `ultralytics`.
 Für das Kursmaterial lokal: `pip install -r requirements.txt`.
 
 ## Lizenz und Quellen
@@ -150,11 +161,13 @@ Für das Kursmaterial lokal: `pip install -r requirements.txt`.
 - Das Modell YOLOv8 und die Bibliothek Ultralytics stehen unter der AGPL-3.0.
 - Literatur:
   - Eykholt, K. et al. (2018). Robust Physical-World Attacks on Deep Learning Visual Classification. *CVPR 2018*, 1625–1634. https://doi.org/10.1109/CVPR.2018.00175
-  - Thys, S., Van Ranst, W., Goedemé, T. (2019). Fooling Automated Surveillance Cameras: Adversarial Patches to Attack Person Detection. *CVPR Workshops 2019*. https://doi.org/10.1109/CVPRW.2019.00012
+  - Guo, C., Pleiss, G., Sun, Y., Weinberger, K. Q. (2017). On Calibration of Modern Neural Networks. *ICML 2017*, PMLR 70, 1321–1330.
   - Hanley, J. A., Lippman-Hand, A. (1983). If Nothing Goes Wrong, Is Everything All Right? Interpreting Zero Numerators. *JAMA*, 249(13), 1743–1745. https://doi.org/10.1001/jama.1983.03330370053031
+  - Thys, S., Van Ranst, W., Goedemé, T. (2019). Fooling Automated Surveillance Cameras: Adversarial Patches to Attack Person Detection. *CVPR Workshops 2019*. https://doi.org/10.1109/CVPRW.2019.00012
 
 ---
 
-*English: Teaching material on how automated vehicles perceive people. A no-code Colab notebook in German (detection threshold,
-simulated poor visibility, adversarial patch), a follow-up notebook on testing and the rule of three, and 34 English course
-notebooks on perception, functional safety, SOTIF, cybersecurity and AI safety.*
+*English: Teaching material on the safety and cybersecurity of AI-based perception in automated driving.
+A no-code Colab notebook in German (confidence score, detection threshold, simulated poor visibility, computed adversarial
+pattern), a follow-up notebook on what error-free tests do and do not show (rule of three), and English course notebooks
+on perception, functional safety, SOTIF, cybersecurity and AI safety.*

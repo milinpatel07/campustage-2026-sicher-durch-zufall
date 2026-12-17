@@ -45,7 +45,7 @@ Ideas for new content, better explanations, or structural changes are welcome. O
 
 - **Accuracy**: Ensure technical content is correct and references appropriate standards
 - **Clarity**: Write for a reader who may be new to the topic; explain terminology and assumptions
-- **Workshop notebooks** (`00_*`): German, no code reading required, terminology as in the glossary at the end of the workshop notebook
+- **Workshop notebooks** (`00_*`): German, formal address (Sie), no code reading required, terminology as in the glossary at the end of the object detection notebook
 - **Conciseness**: Be thorough but avoid unnecessary repetition
 - **Code quality**: Include comments, use descriptive variable names, and handle common errors
 - **Visualizations**: Prefer clear, labeled plots with titles and axis labels
